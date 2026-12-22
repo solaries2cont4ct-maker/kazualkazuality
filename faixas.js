@@ -12,6 +12,9 @@
 
 window.FAIXAS = [
 
-  // { titulo: "nome da faixa", arquivo: "nome-do-arquivo.mp3" },
+  { titulo: "som_do_silêncio", arquivo: "som_silencio.wav" },
+  { titulo: "make_me_a_dream", arquivo: "make-me-a-dream.mp3" },
+  { titulo: "se_mira", arquivo: "multimeio.mp3" },
+
 
 ];
