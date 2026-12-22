@@ -14,6 +14,8 @@
 
   const body = document.body;
 
+  const audio = new Audio();
+
   const navLinks =
     document.querySelectorAll(
       '.main-nav .nav-link'
@@ -50,6 +52,8 @@
      ================================ */
 
   function goHome() {
+
+    pauseVideos();
 
     body.classList.add('is-home');
 
@@ -93,6 +97,8 @@
      ================================ */
 
   function openTab(tabId) {
+
+    pauseVideos();
 
     if (
       !tabId ||
@@ -415,6 +421,45 @@
      Lê as miniaturas da própria grade
      ================================ */
 
+  /* Cria o visualizador se ele não estiver no index.html */
+  if (!document.getElementById('viewer')) {
+
+    body.insertAdjacentHTML('beforeend', `
+      <div id="viewer" class="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+        <button type="button" class="lightbox-close" id="viewerClose" aria-label="Fechar" title="Fechar">×</button>
+        <button type="button" class="lightbox-arrow lightbox-prev" id="viewerPrev" aria-label="Imagem anterior" title="Anterior">←</button>
+        <div class="lightbox-content">
+          <img id="viewerImg" alt="">
+          <div class="lightbox-caption" id="viewerCaption"></div>
+          <div class="lightbox-counter" id="viewerCounter" aria-live="polite"></div>
+        </div>
+        <button type="button" class="lightbox-arrow lightbox-next" id="viewerNext" aria-label="Próxima imagem" title="Próxima">→</button>
+      </div>
+    `);
+
+  }
+
+
+  /* Blocos antigos de zoom (um por obra): aproveita a legenda e remove */
+  document.querySelectorAll('.lightbox:not(#viewer)').forEach(old => {
+
+    const link = document.querySelector(
+      '.works-grid .work-image[href="#' + old.id + '"]'
+    );
+
+    const br = old.querySelector('.lightbox-caption br');
+
+    if (link && br && !link.dataset.legenda) {
+
+      link.dataset.legenda = br.nextSibling ? br.nextSibling.textContent.trim() : '';
+
+    }
+
+    old.remove();
+
+  });
+
+
   const viewer = document.getElementById('viewer');
   const viewerImg = document.getElementById('viewerImg');
   const viewerCaption = document.getElementById('viewerCaption');
@@ -427,6 +472,14 @@
 
   let currentTab = null;
   let currentIndex = -1;
+
+
+  /* data-original (opcional): arquivo grande, quando a miniatura é outra imagem */
+  function fullSrc(link) {
+
+    return link.dataset.original || link.querySelector('img').src;
+
+  }
 
 
   function openViewer(id) {
@@ -475,7 +528,7 @@
     currentIndex = index;
 
     viewerImg.removeAttribute('src');
-    viewerImg.src = thumb.src;
+    viewerImg.src = fullSrc(link);
     viewerImg.alt = thumb.alt;
     viewerCaption.replaceChildren(...caption.childNodes);
     viewerCounter.textContent = (index + 1) + ' / ' + links.length;
@@ -488,7 +541,7 @@
 
       const neighbor = links[(i + links.length) % links.length];
 
-      new Image().src = neighbor.querySelector('img').src;
+      new Image().src = fullSrc(neighbor);
 
     });
 
@@ -581,6 +634,208 @@
     }
 
   }, { passive: true });
+
+  /* ================================
+     VÍDEOS: SÓ TOCAM COM CLIQUE
+     ================================ */
+
+  /* Um .mp4 dentro de <iframe> toca sozinho, até com a aba fechada.
+     Troca por <video>, que espera o clique. */
+  document.querySelectorAll('.video-container iframe').forEach(frame => {
+
+    const src = frame.getAttribute('src') || '';
+
+    if (!/\.(mp4|webm|mov|m4v)$/i.test(src)) return;
+
+    const video = document.createElement('video');
+
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.src = src + '#t=0.001'; /* mostra o primeiro quadro no iPhone */
+
+    video.addEventListener('play', () => audio.pause());
+
+    frame.replaceWith(video);
+
+  });
+
+
+  /* Ao trocar de aba, pausa o que estiver tocando */
+  function pauseVideos() {
+
+    document.querySelectorAll('.video-container video').forEach(
+      video => video.pause()
+    );
+
+    document.querySelectorAll('.video-container iframe[src*="vimeo"]').forEach(
+      frame => frame.contentWindow.postMessage('{"method":"pause"}', 'https://player.vimeo.com')
+    );
+
+  }
+
+
+  /* ================================
+     REPRODUTOR DE ÁUDIO
+     As faixas ficam no arquivo faixas.js
+     ================================ */
+
+  function setupPlayer() {
+
+    const tracks = window.FAIXAS || [];
+
+    const row = document.createElement('div');
+
+    row.className = 'name-row';
+    artistNameLink.before(row);
+    row.append(artistNameLink);
+
+    row.insertAdjacentHTML('beforeend',
+      '<button type="button" class="audio-toggle" aria-expanded="false" aria-controls="audioPanel">áudio</button>'
+    );
+
+    row.insertAdjacentHTML('afterend', `
+      <div class="audio-panel" id="audioPanel" hidden>
+        <div class="audio-controls">
+          <button type="button" data-act="prev" aria-label="Faixa anterior">←</button>
+          <button type="button" data-act="play">tocar</button>
+          <button type="button" data-act="next" aria-label="Próxima faixa">→</button>
+          <span class="audio-time">0:00</span>
+        </div>
+        <input type="range" class="audio-seek" min="0" max="1000" value="0" aria-label="Posição na faixa">
+        <ol class="audio-list"></ol>
+      </div>
+    `);
+
+    const toggle = row.querySelector('.audio-toggle');
+    const panel = document.getElementById('audioPanel');
+    const playBtn = panel.querySelector('[data-act=play]');
+    const time = panel.querySelector('.audio-time');
+    const seek = panel.querySelector('.audio-seek');
+    const list = panel.querySelector('.audio-list');
+
+    toggle.addEventListener('click', () => {
+
+      panel.hidden = !panel.hidden;
+      toggle.setAttribute('aria-expanded', String(!panel.hidden));
+
+    });
+
+    if (!tracks.length) {
+
+      panel.textContent = 'nenhuma faixa ainda';
+
+      return;
+
+    }
+
+    let current = 0;
+
+    const items = tracks.map((track, index) => {
+
+      const button = document.createElement('button');
+      const li = document.createElement('li');
+
+      button.type = 'button';
+      button.textContent = track.titulo;
+      button.addEventListener('click', () => {
+
+        if (index === current && !audio.paused) audio.pause();
+        else if (index === current && audio.src) audio.play();
+        else load(index);
+
+      });
+
+      li.append(button);
+      list.append(li);
+
+      return button;
+
+    });
+
+    function load(index) {
+
+      current = (index + tracks.length) % tracks.length;
+
+      const file = tracks[current].arquivo;
+
+      audio.src = /^https?:/.test(file) ? file : 'audio/' + encodeURIComponent(file);
+      seek.value = 0;
+      time.textContent = '0:00';
+
+      items.forEach((item, i) => item.classList.toggle('current', i === current));
+
+      audio.play().catch(() => {});
+
+    }
+
+    const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+
+    playBtn.addEventListener('click', () => {
+
+      if (!audio.src) load(current);
+      else if (audio.paused) audio.play();
+      else audio.pause();
+
+    });
+
+    panel.querySelector('[data-act=prev]').addEventListener('click', () => load(current - 1));
+    panel.querySelector('[data-act=next]').addEventListener('click', () => load(current + 1));
+
+    seek.addEventListener('input', () => {
+
+      if (audio.duration) audio.currentTime = seek.value / 1000 * audio.duration;
+
+    });
+
+    audio.addEventListener('play', () => {
+
+      pauseVideos();
+      playBtn.textContent = 'pausar';
+      toggle.classList.add('playing');
+
+    });
+
+    audio.addEventListener('pause', () => {
+
+      playBtn.textContent = 'tocar';
+      toggle.classList.remove('playing');
+
+    });
+
+    audio.addEventListener('timeupdate', () => {
+
+      if (!audio.duration) return;
+
+      time.textContent = clock(audio.currentTime) + ' / ' + clock(audio.duration);
+      seek.value = audio.currentTime / audio.duration * 1000;
+
+    });
+
+    /* Passa para a próxima; depois da última, para */
+    audio.addEventListener('ended', () => {
+
+      if (current < tracks.length - 1) load(current + 1);
+
+    });
+
+    audio.addEventListener('error', () => {
+
+      playBtn.textContent = 'tocar';
+      toggle.classList.remove('playing');
+      time.textContent = 'arquivo não encontrado';
+
+    });
+
+  }
+
+
+  const tracksFile = document.createElement('script');
+
+  tracksFile.src = 'faixas.js';
+  tracksFile.onload = setupPlayer;
+  tracksFile.onerror = setupPlayer;
+  document.head.append(tracksFile);
 
   /* ================================
      INICIALIZAÇÃO

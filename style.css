@@ -168,6 +168,132 @@ body.tab-open .bg-overlay {
 
 
 /* =====================================================
+   REPRODUTOR DE ÁUDIO (AO LADO DO NOME)
+   ===================================================== */
+.name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.audio-toggle,
+.audio-panel button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.audio-toggle {
+  opacity: 0.55;
+}
+
+.audio-toggle:hover,
+.audio-toggle.playing,
+.audio-toggle[aria-expanded="true"] {
+  opacity: 1;
+}
+
+.audio-toggle.playing {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.audio-panel {
+  width: 165px;
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  font-size: 12px;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.audio-time {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted-color);
+}
+
+.audio-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin: 4px 0;
+  background: linear-gradient(var(--text-color), var(--text-color)) center / 100% 1px no-repeat;
+  cursor: pointer;
+}
+
+.audio-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-color);
+}
+
+.audio-seek::-moz-range-thumb {
+  width: 7px;
+  height: 7px;
+  border: none;
+  border-radius: 50%;
+  background: var(--text-color);
+}
+
+.audio-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.audio-list button {
+  display: block;
+  width: 100%;
+  padding: 3px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  opacity: 0.65;
+}
+
+.audio-list button:hover,
+.audio-list button.current {
+  opacity: 1;
+}
+
+.audio-list button.current {
+  font-style: italic;
+}
+
+/* No celular: áreas de toque maiores */
+@media (max-width: 768px) {
+  .audio-panel {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .audio-toggle,
+  .audio-panel button {
+    padding: 6px 4px;
+    font-size: 14px;
+  }
+}
+
+/* =====================================================
    CONTEÚDO PRINCIPAL
    ===================================================== */
 .main-content {
@@ -210,6 +336,7 @@ body.is-home .main-content {
 
 .tab-pane {
   display: none;
+  scroll-margin-top: 220px; /* ao abrir a aba, mantém o menu visível */
 }
 
 .tab-pane.active {
@@ -294,7 +421,8 @@ body.is-home .main-content {
   border: 1px solid var(--border-light);
 }
 
-.video-container iframe {
+.video-container iframe,
+.video-container video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -398,7 +526,7 @@ body.is-home .main-content {
 
 
 /* =====================================================
-   FLASHES (FLASHES — 150px A 180px)
+   CATÁLOGO (FLASHES — 150px A 180px)
    ===================================================== */
 .flashes-section {
   width: 100%;
@@ -539,8 +667,8 @@ body.is-home .main-content {
   padding: 30px;
 }
 
-.lightbox.open {
-  display: flex;
+#viewer.open {
+  display: flex !important;
 }
 
 .lightbox-content {
@@ -636,7 +764,9 @@ body.viewer-open {
    ===================================================== */
 @media (max-width: 768px) {
   .site-header {
-    position: static;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
     padding: 20px 16px 10px;
     gap: 12px;
   }
@@ -677,16 +807,16 @@ body.viewer-open {
   }
 
   .flashes-grid {
-    gap: 14px;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 14px !important;
   }
 
-  .flash-card {
-    width: 140px;
-  }
-
+  .flash-card,
   .flash-image-link {
-    width: 140px !important;
-    height: 160px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
   }
 
   .about-grid {

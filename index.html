@@ -181,7 +181,9 @@
     /* Mobile */
     @media (max-width: 768px) {
       .site-header {
-        position: static !important;
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
         padding: 20px 16px 10px !important;
       }
       .main-nav {
@@ -193,10 +195,21 @@
         margin: 16px !important;
         padding: 24px 18px 40px !important;
       }
+      .flashes-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 20px 14px !important;
+      }
+      .flash-card,
+      .flash-image-link {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+      }
     }
   </style>
 
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 
 <body class="is-home">
@@ -386,7 +399,7 @@
 <!-- OBRA 13 -->
 <figure class="work work-large">
   <a href="#obra-13" class="work-image">
-    <img src="imagens/INVERT~2.PNG" alt="S/T, 2026" loading="lazy">
+    <img src="imagens/Inverter 1ssssssssssssssssssssssssssssss.png" alt="S/T, 2026" loading="lazy">
   </a>
   <figcaption>
     <i>S/T</i>, 2026<br>
@@ -674,15 +687,15 @@
 
 
     <!-- =====================================================
-         ABA: FLASHES (FLASHES DE TATUAGEM — 150px A 180px)
+         ABA: CATÁLOGO (FLASHES DE TATUAGEM — 150px A 180px)
          ===================================================== -->
-    <section id="flashes" class="tab-pane">
+    <section id="catalogo" class="tab-pane">
       <div class="flashes-section">
         
         <header class="flashes-header" style="margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid rgba(0,0,0,0.1);">
           <h2 style="font-size: 17px; font-weight: normal; margin: 0 0 6px;">flashes de tatuagem</h2>
           <p class="flashes-desc" style="font-size: 13.5px; color: #666; margin: 0; line-height: 1.5;">
-            desenhos autorais disponíveis para tatuar · para agendamento, orçamentos ou projetos exclusivos, entre em contato via <a href="mailto:solarium.solaries@gmail.com" style="text-decoration: underline;">e-mail</a> ou <a href="https://www.instagram.com/kazualkazuality/" target="_blank" rel="noopener" style="text-decoration: underline;">instagram</a> · <a↗</a>
+            desenhos autorais disponíveis para tatuar · para agendamento, orçamentos ou projetos exclusivos, entre em contato via <a href="mailto:solarium.solaries@gmail.com" style="text-decoration: underline;">e-mail</a> ou <a href="https://www.instagram.com/kazualkazuality/" target="_blank" rel="noopener" style="text-decoration: underline;">instagram</a>
           </p>
         </header>
 
@@ -690,8 +703,8 @@
 
           <!-- FLASH 01 -->
           <figure class="flash-card">
-            <a href="#flash-01" class="flash-image-link" title="Clique para ampliar">
-              <img src="flashes/catalogo 1.png" alt="Flash 01" loading="lazy">
+            <a href="#flash-01" class="flash-image-link" data-original="flashes/catalogo 1.png" title="Clique para ampliar">
+              <img src="flashes/miniaturas/flash-01.png" alt="Flash 01" loading="lazy">
             </a>
             <figcaption>
               <i>Flash 01</i><br>
@@ -701,8 +714,8 @@
 
           <!-- FLASH 02 -->
           <figure class="flash-card">
-            <a href="#flash-02" class="flash-image-link" title="Clique para ampliar">
-              <img src="flashes/catalogo 2.png" alt="Flash 02" loading="lazy">
+            <a href="#flash-02" class="flash-image-link" data-original="flashes/catalogo 2.png" title="Clique para ampliar">
+              <img src="flashes/miniaturas/flash-02.png" alt="Flash 02" loading="lazy">
             </a>
             <figcaption>
               <i>Flash 02</i><br>
@@ -712,8 +725,8 @@
 
           <!-- FLASH 03 -->
           <figure class="flash-card">
-            <a href="#flash-03" class="flash-image-link" title="Clique para ampliar">
-              <img src="flashes/catalogo 3.png" alt="Flash 03" loading="lazy">
+            <a href="#flash-03" class="flash-image-link" data-original="flashes/catalogo 3.png" title="Clique para ampliar">
+              <img src="flashes/miniaturas/flash-03.png" alt="Flash 03" loading="lazy">
             </a>
             <figcaption>
               <i>Flash 03</i><br>
@@ -723,8 +736,8 @@
 
           <!-- FLASH 04 -->
           <figure class="flash-card">
-            <a href="#flash-04" class="flash-image-link" title="Clique para ampliar">
-              <img src="flashes/catalogo 4.png" alt="Flash 04" loading="lazy">
+            <a href="#flash-04" class="flash-image-link" data-original="flashes/catalogo 4.png" title="Clique para ampliar">
+              <img src="flashes/miniaturas/flash-04.png" alt="Flash 04" loading="lazy">
             </a>
             <figcaption>
               <i>Flash 04</i><br>
@@ -734,8 +747,8 @@
 
           <!-- FLASH 05 -->
           <figure class="flash-card">
-            <a href="#flash-05" class="flash-image-link" title="Clique para ampliar">
-              <img src="flashes/catalogo 5.png" alt="Flash 05" loading="lazy">
+            <a href="#flash-05" class="flash-image-link" data-original="flashes/catalogo 5.png" title="Clique para ampliar">
+              <img src="flashes/miniaturas/flash-05.png" alt="Flash 05" loading="lazy">
             </a>
             <figcaption>
               <i>Flash 05</i><br>
@@ -745,8 +758,8 @@
 
           <!-- FLASH 06 -->
           <figure class="flash-card">
-            <a href="#flash-06" class="flash-image-link" title="Clique para ampliar">
-              <img src="imagens/IMG_1633çl copiar 43.png" alt="Flash 06" loading="lazy">
+            <a href="#flash-06" class="flash-image-link" data-original="imagens/IMG_1633çl copiar 43.png" title="Clique para ampliar">
+              <img src="flashes/miniaturas/flash-06.png" alt="Flash 06" loading="lazy">
             </a>
             <figcaption>
               <i>Flash 06</i><br>
@@ -756,8 +769,8 @@
 
           <!-- FLASH 07 -->
           <figure class="flash-card">
-            <a href="#flash-07" class="flash-image-link" title="Clique para ampliar">
-              <img src="imagens/IMG_1633çl copiar 4.png" alt="Flash 07" loading="lazy">
+            <a href="#flash-07" class="flash-image-link" data-original="imagens/IMG_1633çl copiar 4.png" title="Clique para ampliar">
+              <img src="flashes/miniaturas/flash-07.png" alt="Flash 07" loading="lazy">
             </a>
             <figcaption>
               <i>Flash 07</i><br>
@@ -767,8 +780,8 @@
 
            <!-- FLASH 08 -->
           <figure class="flash-card">
-            <a href="#flash-08" class="flash-image-link" title="Clique para ampliar">
-              <img src="imagens/IMG_0196.jpg" alt="Flash 08" loading="lazy">
+            <a href="#flash-08" class="flash-image-link" data-original="imagens/IMG_0196.jpg" title="Clique para ampliar">
+              <img src="flashes/miniaturas/flash-08.png" alt="Flash 08" loading="lazy">
             </a>
             <figcaption>
               <i>Flash 08</i><br>
@@ -778,8 +791,8 @@
 
           <!-- FLASH 09 -->
           <figure class="flash-card">
-            <a href="#flash-09" class="flash-image-link" title="Clique para ampliar">
-              <img src="imagens/IMG_0198.jpg" alt="Flash 09" loading="lazy">
+            <a href="#flash-09" class="flash-image-link" data-original="imagens/IMG_0198.jpg" title="Clique para ampliar">
+              <img src="flashes/miniaturas/flash-09.png" alt="Flash 09" loading="lazy">
             </a>
             <figcaption>
               <i>Flash 09</i><br>
@@ -789,8 +802,8 @@
 
           <!-- FLASH 10 -->
           <figure class="flash-card">
-            <a href="#flash-10" class="flash-image-link" title="Clique para ampliar">
-              <img src="imagens/IMG_0309.png" alt="Flash 10" loading="lazy">
+            <a href="#flash-10" class="flash-image-link" data-original="imagens/IMG_0309.png" title="Clique para ampliar">
+              <img src="flashes/miniaturas/flash-10.png" alt="Flash 10" loading="lazy">
             </a>
             <figcaption>
               <i>Flash 10</i><br>
@@ -800,8 +813,8 @@
 
           <!-- FLASH 11 -->
           <figure class="flash-card">
-            <a href="#flash-11" class="flash-image-link" title="Clique para ampliar">
-              <img src="imagens/IMG_3024.PNG" alt="Flash 11" loading="lazy">
+            <a href="#flash-11" class="flash-image-link" data-original="imagens/IMG_3024.PNG" title="Clique para ampliar">
+              <img src="flashes/miniaturas/flash-11.png" alt="Flash 11" loading="lazy">
             </a>
             <figcaption>
               <i>Flash 11</i><br>
@@ -811,8 +824,8 @@
 
           <!-- FLASH 12 -->
           <figure class="flash-card">
-            <a href="#flash-12" class="flash-image-link" title="Clique para ampliar">
-              <img src="imagens/Sem Título-2 (1).png" alt="Flash 12" loading="lazy">
+            <a href="#flash-12" class="flash-image-link" data-original="imagens/Prancheta 1.png" title="Clique para ampliar">
+              <img src="flashes/miniaturas/flash-12.png" alt="Flash 12" loading="lazy">
             </a>
             <figcaption>
               <i>Flash 12</i><br>
@@ -830,7 +843,8 @@
               <span class="flash-status">disponível</span>
             </figcaption>
           </figure>
-        <!-- FLASH 14 -->
+
+<!-- FLASH 14 -->
           <figure class="flash-card">
             <a href="#flash-14" class="flash-image-link" title="Clique para ampliar">
               <img src="flashes/bixo 2.png" alt="Flash 14" loading="lazy">
@@ -840,7 +854,8 @@
               <span class="flash-status">disponível</span>
             </figcaption>
           </figure>
-        <!-- FLASH 15 -->
+
+<!-- FLASH 15 -->
           <figure class="flash-card">
             <a href="#flash-15" class="flash-image-link" title="Clique para ampliar">
               <img src="flashes/bixo 3.png" alt="Flash 15" loading="lazy">
@@ -850,7 +865,8 @@
               <span class="flash-status">disponível</span>
             </figcaption>
           </figure>
-        <!-- FLASH 16 -->
+
+<!-- FLASH 16 -->
           <figure class="flash-card">
             <a href="#flash-16" class="flash-image-link" title="Clique para ampliar">
               <img src="flashes/bixo 4.png" alt="Flash 16" loading="lazy">
@@ -860,7 +876,8 @@
               <span class="flash-status">disponível</span>
             </figcaption>
           </figure>
-        <!-- FLASH 17 -->
+
+<!-- FLASH 17 -->
           <figure class="flash-card">
             <a href="#flash-17" class="flash-image-link" title="Clique para ampliar">
               <img src="flashes/bixo 5.png" alt="Flash 17" loading="lazy">
@@ -870,7 +887,8 @@
               <span class="flash-status">disponível</span>
             </figcaption>
           </figure>
-        <!-- FLASH 18 -->
+
+<!-- FLASH 18 -->
           <figure class="flash-card">
             <a href="#flash-18" class="flash-image-link" title="Clique para ampliar">
               <img src="flashes/bixo 6.png" alt="Flash 18" loading="lazy">
@@ -880,8 +898,6 @@
               <span class="flash-status">disponível</span>
             </figcaption>
           </figure>
-          
-         
 
         </div>
       </div>
@@ -961,6 +977,6 @@
     <button type="button" class="lightbox-arrow lightbox-next" id="viewerNext" aria-label="Próxima imagem" title="Próxima">→</button>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
