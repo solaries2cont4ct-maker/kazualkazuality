@@ -1,0 +1,1 @@
+Coloque aqui os arquivos de áudio (.mp3) e depois adicione cada um na lista do arquivo faixas.js.
