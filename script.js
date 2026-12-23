@@ -527,8 +527,18 @@
     currentTab = tab;
     currentIndex = index;
 
-    viewerImg.removeAttribute('src');
-    viewerImg.src = fullSrc(link);
+    /* Mostra a miniatura na hora e troca pela imagem grande quando ela carregar.
+       Se o arquivo grande faltar, a miniatura continua na tela. */
+    const full = new Image();
+
+    full.onload = () => {
+
+      if (galleries[currentTab][currentIndex] === link) viewerImg.src = full.src;
+
+    };
+
+    viewerImg.src = thumb.src;
+    full.src = fullSrc(link);
     viewerImg.alt = thumb.alt;
     viewerCaption.replaceChildren(...caption.childNodes);
     viewerCounter.textContent = (index + 1) + ' / ' + links.length;
@@ -582,6 +592,24 @@
 
   }
 
+
+  /* Cada clique abre a imagem clicada, mesmo se dois blocos tiverem o mesmo #numero */
+  Object.keys(galleries).forEach(tab => {
+
+    galleries[tab].forEach((link, index) => {
+
+      link.addEventListener('click', event => {
+
+        event.preventDefault();
+
+        history.pushState(null, '', link.getAttribute('href'));
+        showImage(tab, index);
+
+      });
+
+    });
+
+  });
 
   document.getElementById('viewerPrev').addEventListener('click', () => step(-1));
   document.getElementById('viewerNext').addEventListener('click', () => step(1));
